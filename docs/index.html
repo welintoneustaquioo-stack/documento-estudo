@@ -1,0 +1,799 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Entenda o piloto em 5 minutos — Valentina Agrotech AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --forest:#123524; --forest-2:#1B4A33; --forest-deep:#0B2417;
+  --gold:#C9A227; --gold-soft:#E7CE7A; --cream:#F7F1E0; --paper:#FFFDF6;
+  --ink:#1E2B22; --muted:#5C6B5F; --line:#E3D9BE; --line-2:#D8CBA6;
+  --ok:#1B6B43; --ok-bg:#E4F0E4; --bad:#9C2B1B; --bad-bg:#F7E6DE;
+  --shadow:0 10px 30px rgba(18,53,36,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --forest:#0E2C1D; --forest-2:#17402B; --forest-deep:#081B11;
+    --gold:#D9B33C; --gold-soft:#E7CE7A; --cream:#0E2418; --paper:#14301F;
+    --ink:#F2EBD6; --muted:#B9C2AC; --line:#2A4A36; --line-2:#38593F;
+    --ok:#8FD3A8; --ok-bg:#173B27; --bad:#F0A58F; --bad-bg:#3D2118;
+    --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+}
+h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif; line-height:1.18; margin:0}
+p{margin:0}
+a{color:inherit}
+button{font:inherit; cursor:pointer; min-height:44px}
+:focus-visible{outline:3px solid var(--gold); outline-offset:2px; border-radius:6px}
+
+/* Progresso de leitura */
+.progress-wrap{
+  position:sticky; top:0; z-index:50;
+  background:var(--forest-deep); color:#F7F1E0;
+  padding:10px 16px 12px;
+}
+.progress-row{display:flex; align-items:center; gap:12px; max-width:880px; margin:0 auto}
+.progress-label{font-size:.82rem; font-weight:700; letter-spacing:.04em; white-space:nowrap}
+.progress-track{flex:1; height:8px; border-radius:99px; background:rgba(247,241,224,.22); overflow:hidden}
+.progress-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--gold),var(--gold-soft)); border-radius:99px; transition:width .15s linear}
+.progress-pct{font-size:.82rem; font-weight:800; color:var(--gold-soft); min-width:3ch; text-align:right; font-variant-numeric:tabular-nums}
+
+/* Capa */
+.cover{
+  background:
+    radial-gradient(120% 90% at 85% -10%, rgba(201,162,39,.28), transparent 55%),
+    linear-gradient(160deg, var(--forest-2), var(--forest-deep) 78%);
+  color:#F7F1E0; padding:44px 20px 40px;
+}
+.cover-inner{max-width:880px; margin:0 auto}
+.cover .kicker{
+  display:inline-flex; align-items:center; gap:10px;
+  font-size:.8rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-soft);
+}
+.cover .kicker::before{content:""; width:28px; height:2px; background:var(--gold)}
+.cover h1{font-size:clamp(2.1rem,8vw,3.6rem); margin:16px 0 14px; max-width:14ch}
+.cover h1 em{font-style:italic; color:var(--gold-soft)}
+.cover .lede{font-size:1.08rem; line-height:1.65; color:#EDE4CB; max-width:56ch}
+.cover-meta{display:flex; flex-wrap:wrap; gap:8px; margin:24px 0 28px}
+.chip{
+  border:1px solid rgba(231,206,122,.55); color:#F7F1E0;
+  border-radius:99px; padding:7px 14px; font-size:.86rem; font-weight:600;
+}
+.chip strong{color:var(--gold-soft)}
+.cover-actions{display:flex; flex-wrap:wrap; gap:12px}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+  border-radius:12px; padding:13px 22px; font-weight:800; font-size:1rem; min-height:48px;
+}
+.btn-gold{background:var(--gold); color:#1E2B22; border:1px solid var(--gold)}
+.btn-gold:hover{background:var(--gold-soft)}
+.btn-ghost{background:transparent; color:#F7F1E0; border:1px solid rgba(247,241,224,.5)}
+.btn-ghost:hover{border-color:var(--gold-soft); color:var(--gold-soft)}
+
+/* Estrutura */
+main{max-width:880px; margin:0 auto; padding:28px 16px 8px}
+section{scroll-margin-top:76px}
+
+/* Índice */
+.toc{background:var(--paper); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:var(--shadow)}
+.toc h2{font-size:1.25rem; margin-bottom:4px}
+.toc .sub{color:var(--muted); font-size:.95rem; margin-bottom:14px}
+.toc ol{list-style:none; margin:0; padding:0; display:grid; gap:4px}
+.toc a{
+  display:flex; align-items:center; gap:12px; text-decoration:none;
+  padding:10px 10px; border-radius:10px; font-weight:600; min-height:44px;
+}
+.toc a:hover{background:var(--cream)}
+.toc .n{
+  flex:none; width:30px; height:30px; border-radius:50%;
+  display:grid; place-items:center; font-size:.85rem; font-weight:800;
+  border:1.5px solid var(--gold); color:var(--forest);
+}
+@media (prefers-color-scheme: dark){ .toc .n{color:var(--gold-soft)} }
+.toc a.read .n{background:var(--forest-2); border-color:var(--forest-2); color:#F7F1E0}
+.toc .src{margin-left:auto; font-size:.78rem; color:var(--muted); font-weight:600; white-space:nowrap}
+
+/* Capítulos */
+.chapter{
+  background:var(--paper); border:1px solid var(--line); border-radius:18px;
+  padding:26px 22px; margin-top:22px; box-shadow:var(--shadow);
+}
+.ch-head{display:flex; align-items:flex-start; gap:14px; margin-bottom:6px}
+.ch-num{
+  flex:none; font-family:"Libre Baskerville",Georgia,serif; font-weight:700;
+  font-size:1.9rem; line-height:1; color:var(--gold); padding-top:2px;
+}
+.chapter h2{font-size:clamp(1.35rem,5vw,1.7rem)}
+.source-tag{
+  display:inline-block; margin-top:6px; font-size:.78rem; font-weight:700;
+  letter-spacing:.05em; text-transform:uppercase; color:var(--muted);
+  border:1px solid var(--line-2); border-radius:99px; padding:3px 10px;
+}
+.ch-intro{color:var(--muted); margin:10px 0 18px}
+
+/* Alternância simples / detalhada */
+.toggle{
+  display:inline-flex; background:var(--cream); border:1px solid var(--line-2);
+  border-radius:99px; padding:4px; gap:4px; margin-bottom:18px;
+}
+.toggle button{
+  border:0; background:transparent; color:var(--muted); font-weight:700;
+  border-radius:99px; padding:9px 18px; min-height:44px; font-size:.95rem;
+}
+.toggle button[aria-pressed="true"]{background:var(--forest-2); color:#F7F1E0}
+.mode[hidden]{display:none}
+.mode > p + p{margin-top:12px}
+.mode ul{margin:0; padding:0; list-style:none; display:grid; gap:12px}
+.mode li{display:flex; gap:12px}
+.mode li::before{
+  content:""; flex:none; width:9px; height:9px; margin-top:9px;
+  background:var(--gold); transform:rotate(45deg); border-radius:2px;
+}
+.mode li strong{display:block}
+.callout{
+  margin-top:18px; border-left:4px solid var(--gold);
+  background:var(--cream); border-radius:0 12px 12px 0; padding:14px 16px;
+}
+.callout strong{color:var(--forest)}
+@media (prefers-color-scheme: dark){ .callout strong{color:var(--gold-soft)} }
+
+/* Linha do tempo das fases */
+.timeline{display:grid; gap:0; margin:4px 0 0; padding:0; list-style:none}
+.timeline li{position:relative; padding:0 0 22px 34px; display:block}
+.timeline li::before{
+  content:""; position:absolute; left:8px; top:26px; bottom:-2px; width:2px; background:var(--line-2);
+}
+.timeline li:last-child{padding-bottom:2px}
+.timeline li:last-child::before{display:none}
+.timeline .dot{
+  position:absolute; left:0; top:4px; width:18px; height:18px; border-radius:50%;
+  background:var(--paper); border:3px solid var(--gold);
+}
+.timeline .days{
+  display:inline-block; font-size:.8rem; font-weight:800; letter-spacing:.06em;
+  text-transform:uppercase; color:var(--forest);
+  background:var(--cream); border:1px solid var(--line-2); border-radius:99px; padding:2px 10px; margin-bottom:4px;
+}
+@media (prefers-color-scheme: dark){ .timeline .days{color:var(--gold-soft)} }
+.timeline h3{font-size:1.12rem; margin-bottom:2px}
+.timeline p{color:var(--muted)}
+
+/* Duas colunas parceiro / métricas */
+.cols{display:grid; gap:18px}
+@media (min-width:640px){ .cols{grid-template-columns:1fr 1fr} }
+.col-box{border:1px solid var(--line); border-radius:14px; padding:18px; background:var(--cream)}
+.col-box h3{font-size:1.08rem; margin-bottom:12px; display:flex; align-items:center; gap:8px}
+.col-box h3 .ic{color:var(--gold); font-size:1.2rem; line-height:1}
+.col-box ul{margin:0; padding:0; list-style:none; display:grid; gap:10px}
+.col-box li{display:flex; gap:10px}
+.col-box li::before{content:"✓"; flex:none; font-weight:800; color:var(--ok)}
+
+/* Alvos em ordem */
+.targets{list-style:none; margin:0; padding:0; display:grid; gap:10px; counter-reset:alvo}
+.targets li{
+  display:flex; align-items:center; gap:14px;
+  border:1px solid var(--line); border-radius:14px; padding:14px 16px; background:var(--cream);
+}
+.targets .rank{
+  flex:none; width:36px; height:36px; border-radius:50%;
+  display:grid; place-items:center; font-weight:800;
+  background:var(--forest-2); color:#F7F1E0;
+}
+.targets li:first-child .rank{background:var(--gold); color:#1E2B22}
+.targets .name{font-weight:700}
+.targets .first{margin-left:auto; font-size:.78rem; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--gold); white-space:nowrap}
+
+/* Quiz */
+.quiz-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; justify-content:space-between}
+.score-pill{
+  font-weight:800; font-size:.92rem; border:1px solid var(--line-2);
+  background:var(--cream); border-radius:99px; padding:6px 14px; white-space:nowrap;
+}
+.question{margin-top:24px; padding-top:22px; border-top:1px solid var(--line)}
+.question:first-of-type{border-top:0; padding-top:6px}
+.q-label{font-size:.8rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--gold)}
+.question h3{font-size:1.18rem; margin:6px 0 14px; font-family:"Public Sans",sans-serif; font-weight:700; line-height:1.4}
+.options{display:grid; gap:10px}
+.option{
+  text-align:left; width:100%; display:flex; gap:12px; align-items:flex-start;
+  background:var(--cream); color:var(--ink);
+  border:1.5px solid var(--line-2); border-radius:14px; padding:14px 16px; line-height:1.45;
+}
+.option .letter{
+  flex:none; width:28px; height:28px; border-radius:50%; display:grid; place-items:center;
+  border:1.5px solid var(--line-2); font-weight:800; font-size:.85rem; background:var(--paper);
+}
+.option:hover:not(:disabled){border-color:var(--gold)}
+.option:disabled{cursor:default; opacity:.85}
+.option.correct{border-color:var(--ok); background:var(--ok-bg); opacity:1}
+.option.correct .letter{background:var(--ok); border-color:var(--ok); color:#fff}
+.option.wrong{border-color:var(--bad); background:var(--bad-bg); opacity:1}
+.option.wrong .letter{background:var(--bad); border-color:var(--bad); color:#fff}
+.feedback{margin-top:12px; border-radius:12px; padding:14px 16px; display:none}
+.feedback.show{display:block}
+.feedback.ok{background:var(--ok-bg)}
+.feedback.bad{background:var(--bad-bg)}
+.feedback strong{display:block; margin-bottom:2px}
+.quiz-result{
+  margin-top:26px; text-align:center; border:1.5px dashed var(--gold);
+  border-radius:16px; padding:22px 18px; display:none;
+}
+.quiz-result.show{display:block}
+.quiz-result .big{font-family:"Libre Baskerville",Georgia,serif; font-size:1.5rem; font-weight:700}
+.quiz-result p{color:var(--muted); margin:6px auto 16px; max-width:46ch}
+.btn-retry{
+  background:var(--forest-2); color:#F7F1E0; border:0; border-radius:12px;
+  padding:12px 22px; font-weight:800;
+}
+
+/* Resumo de uma página */
+.summary{
+  background:linear-gradient(165deg, var(--forest-2), var(--forest-deep));
+  color:#F7F1E0; border-radius:18px; padding:28px 22px; margin-top:22px; box-shadow:var(--shadow);
+}
+.summary h2{font-size:clamp(1.35rem,5vw,1.7rem); margin-bottom:4px}
+.summary .sub{color:#D9CFAC; margin-bottom:18px}
+.summary ol{margin:0; padding:0; list-style:none; display:grid; gap:14px; counter-reset:resumo}
+.summary li{display:flex; gap:14px}
+.summary li::before{
+  counter-increment:resumo; content:counter(resumo);
+  flex:none; width:30px; height:30px; border-radius:50%;
+  display:grid; place-items:center; font-weight:800; font-size:.9rem;
+  border:1.5px solid var(--gold); color:var(--gold-soft);
+}
+.summary li strong{color:var(--gold-soft)}
+
+/* Decisões pendentes */
+.decisions{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.decisions li{
+  display:flex; gap:14px; align-items:flex-start;
+  border:1px solid var(--line); border-radius:14px; padding:16px; background:var(--cream);
+}
+.decisions .box{
+  flex:none; width:24px; height:24px; margin-top:2px; border-radius:6px;
+  border:2px solid var(--gold); background:var(--paper);
+}
+.decisions strong{display:block}
+.decisions span{color:var(--muted); font-size:.95rem}
+
+footer{
+  max-width:880px; margin:0 auto; padding:30px 20px 44px;
+  color:var(--muted); font-size:.92rem; text-align:center;
+}
+footer .rule{width:56px; height:3px; background:var(--gold); border-radius:99px; margin:0 auto 16px}
+footer strong{color:var(--ink)}
+
+@media (min-width:720px){
+  main{padding:36px 20px 8px}
+  .chapter,.toc{padding:32px 34px}
+  .summary{padding:36px 34px}
+  .cover{padding:64px 20px 56px}
+}
+@media print{
+  .progress-wrap,.cover-actions,.toggle,.btn-retry{display:none}
+  body{background:#fff}
+  .chapter,.toc,.summary{box-shadow:none; break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-wrap" aria-hidden="true">
+  <div class="progress-row">
+    <span class="progress-label">Leitura</span>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <span class="progress-pct" id="progressPct">0%</span>
+  </div>
+</div>
+
+<header class="cover">
+  <div class="cover-inner">
+    <span class="kicker">Valentina Agrotech AI · Documento-estudo</span>
+    <h1>Entenda o piloto em <em>5 minutos</em></h1>
+    <p class="lede">A proposta do piloto de 90 dias explicada em capítulos curtos: o problema, a solução, as fases, o papel do parceiro, como medir — e o que ainda falta decidir antes de qualquer abordagem.</p>
+    <div class="cover-meta">
+      <span class="chip"><strong>6</strong> capítulos curtos</span>
+      <span class="chip"><strong>5</strong> perguntas de teste</span>
+      <span class="chip">Piloto de <strong>90 dias</strong></span>
+    </div>
+    <div class="cover-actions">
+      <a class="btn btn-gold" href="#cap1">Começar a ler ↓</a>
+      <a class="btn btn-ghost" href="#resumo">Ir direto ao resumo</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <nav class="toc" aria-label="Índice">
+    <h2>Neste documento</h2>
+    <p class="sub">Cada capítulo cita a seção da proposta de onde o conteúdo veio. Use o botão em cada capítulo para alternar entre explicação simples e detalhada.</p>
+    <ol>
+      <li><a href="#cap1" data-toc="cap1"><span class="n">1</span> O problema <span class="src">Seção 1</span></a></li>
+      <li><a href="#cap2" data-toc="cap2"><span class="n">2</span> A solução <span class="src">Seção 1</span></a></li>
+      <li><a href="#cap3" data-toc="cap3"><span class="n">3</span> O piloto em 4 fases <span class="src">Seção 1</span></a></li>
+      <li><a href="#cap4" data-toc="cap4"><span class="n">4</span> O papel do parceiro <span class="src">Seção 1</span></a></li>
+      <li><a href="#cap5" data-toc="cap5"><span class="n">5</span> Métricas e a regra de ouro <span class="src">Seção 1</span></a></li>
+      <li><a href="#cap6" data-toc="cap6"><span class="n">6</span> Quem abordar, em ordem <span class="src">Seção 3</span></a></li>
+      <li><a href="#quiz" data-toc="quiz"><span class="n">?</span> Teste o que aprendeu <span class="src">5 perguntas</span></a></li>
+      <li><a href="#decisoes" data-toc="decisoes"><span class="n">!</span> O que falta decidir <span class="src">Seção 4</span></a></li>
+    </ol>
+  </nav>
+
+  <!-- 1 -->
+  <section class="chapter" id="cap1">
+    <div class="ch-head">
+      <span class="ch-num">1</span>
+      <div>
+        <h2>O problema</h2>
+        <span class="source-tag">Fonte: proposta, seção 1</span>
+      </div>
+    </div>
+    <p class="ch-intro">Três fragilidades que o piloto se propõe a enfrentar na propriedade rural.</p>
+    <div class="toggle" role="group" aria-label="Nível de explicação do capítulo 1">
+      <button type="button" data-mode="simples" aria-pressed="true">Explicação simples</button>
+      <button type="button" data-mode="detalhada" aria-pressed="false">Detalhada</button>
+    </div>
+    <div class="mode" data-panel="simples">
+      <ul>
+        <li><span><strong>Ponto vulnerável sem monitoramento</strong>Há lugar na propriedade que ninguém está olhando.</span></li>
+        <li><span><strong>Câmera que grava, mas não avisa</strong>Se algo acontece, a imagem só aparece depois — tarde demais para agir na hora.</span></li>
+        <li><span><strong>Gestão no caderno</strong>O controle da propriedade fica anotado à mão, difícil de acompanhar e de comparar.</span></li>
+      </ul>
+    </div>
+    <div class="mode" data-panel="detalhada" hidden>
+      <p><strong>Ponto vulnerável sem monitoramento.</strong> Toda propriedade tem pontos mais expostos. Sem monitoramento sobre eles, o produtor só descobre o problema quando ele já aconteceu — não há vigilância contínua sobre o ponto que mais importa.</p>
+      <p><strong>Câmera que grava, mas não avisa.</strong> Gravar não é o mesmo que alertar. Uma câmera comum registra a imagem para ser vista depois; ela não chama o produtor no momento em que algo foge do normal. O registro ajuda a entender o que houve, mas não permite reagir a tempo.</p>
+      <p><strong>Gestão no caderno.</strong> Quando o controle fica só no caderno, a informação fica espalhada e difícil de consultar. Sem um acompanhamento simples e organizado, fica complicado enxergar a situação da propriedade e comparar o antes com o depois.</p>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="chapter" id="cap2">
+    <div class="ch-head">
+      <span class="ch-num">2</span>
+      <div>
+        <h2>A solução</h2>
+        <span class="source-tag">Fonte: proposta, seção 1</span>
+      </div>
+    </div>
+    <p class="ch-intro">O que a Valentina entrega no piloto — do diagnóstico ao relatório final.</p>
+    <div class="toggle" role="group" aria-label="Nível de explicação do capítulo 2">
+      <button type="button" data-mode="simples" aria-pressed="true">Explicação simples</button>
+      <button type="button" data-mode="detalhada" aria-pressed="false">Detalhada</button>
+    </div>
+    <div class="mode" data-panel="simples">
+      <ul>
+        <li><span><strong>Diagnóstico com nota de risco</strong>Primeiro, olhar a propriedade e dar uma nota para o risco dela.</span></li>
+        <li><span><strong>Monitoramento onde dá</strong>Configurado nos pontos em que há energia e internet.</span></li>
+        <li><span><strong>Alerta no celular</strong>Quando algo acontece, o aviso chega na hora — não só fica gravado.</span></li>
+        <li><span><strong>Gestão simples</strong>Sair do caderno para um acompanhamento fácil de usar.</span></li>
+        <li><span><strong>Treinamento da família</strong>Quem mora e trabalha na propriedade aprende a usar.</span></li>
+        <li><span><strong>Relatório de 90 dias</strong>No fim, um relatório do que foi medido — sem promessa de resultado.</span></li>
+      </ul>
+    </div>
+    <div class="mode" data-panel="detalhada" hidden>
+      <p><strong>Diagnóstico com nota de risco.</strong> O trabalho começa entendendo a propriedade: onde estão os pontos vulneráveis e qual é o nível de risco, resumido numa nota. É esse diagnóstico que orienta o restante do piloto.</p>
+      <p><strong>Monitoramento configurado onde há energia e internet.</strong> A instalação respeita a realidade do local: o monitoramento é configurado nos pontos em que há energia e conexão disponíveis para sustentá-lo.</p>
+      <p><strong>Alerta no celular.</strong> A diferença central em relação à câmera que só grava: o produtor é avisado no celular quando algo acontece, podendo reagir no momento, e não apenas assistir à gravação depois.</p>
+      <p><strong>Gestão simples e treinamento da família.</strong> Junto com o monitoramento, entra uma forma simples de acompanhar a propriedade, substituindo o controle só no caderno. A família é treinada para usar tudo isso no dia a dia, sem depender de terceiros para o básico.</p>
+      <p><strong>Relatório de 90 dias, sem promessa de resultado.</strong> Ao final do piloto, um relatório apresenta o que foi feito e medido no período. A proposta não promete resultado de antemão: o relatório mostra o que os dados do piloto apontarem.</p>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="chapter" id="cap3">
+    <div class="ch-head">
+      <span class="ch-num">3</span>
+      <div>
+        <h2>O piloto em 4 fases</h2>
+        <span class="source-tag">Fonte: proposta, seção 1</span>
+      </div>
+    </div>
+    <p class="ch-intro">Noventa dias divididos em quatro etapas, do diagnóstico à decisão.</p>
+    <div class="toggle" role="group" aria-label="Nível de explicação do capítulo 3">
+      <button type="button" data-mode="simples" aria-pressed="true">Explicação simples</button>
+      <button type="button" data-mode="detalhada" aria-pressed="false">Detalhada</button>
+    </div>
+    <div class="mode" data-panel="simples">
+      <ol class="timeline">
+        <li><span class="dot"></span><span class="days">Dias 1–15</span><h3>Diagnóstico</h3><p>Conhecer a propriedade e medir o risco.</p></li>
+        <li><span class="dot"></span><span class="days">Dias 16–45</span><h3>Implantação</h3><p>Instalar e configurar o monitoramento.</p></li>
+        <li><span class="dot"></span><span class="days">Dias 46–80</span><h3>Operação assistida</h3><p>Usar no dia a dia, com acompanhamento.</p></li>
+        <li><span class="dot"></span><span class="days">Dias 81–90</span><h3>Relatório e decisão</h3><p>Ver os números e decidir os próximos passos.</p></li>
+      </ol>
+    </div>
+    <div class="mode" data-panel="detalhada" hidden>
+      <ol class="timeline">
+        <li><span class="dot"></span><span class="days">Dias 1–15</span><h3>Diagnóstico</h3><p>Primeira fase: levantar a situação da propriedade, identificar os pontos vulneráveis e chegar à nota de risco. É também o momento de registrar como as coisas estão antes do piloto — a base para comparar depois.</p></li>
+        <li><span class="dot"></span><span class="days">Dias 16–45</span><h3>Implantação</h3><p>Com o diagnóstico em mãos, o monitoramento é instalado e configurado nos pontos em que há energia e internet, os alertas são ajustados e a família começa a ser treinada.</p></li>
+        <li><span class="dot"></span><span class="days">Dias 46–80</span><h3>Operação assistida</h3><p>A fase mais longa: o sistema roda na rotina real da propriedade, com acompanhamento próximo para corrigir o que não funcionar bem e apoiar a família no uso.</p></li>
+        <li><span class="dot"></span><span class="days">Dias 81–90</span><h3>Relatório e decisão</h3><p>Fechamento do piloto: o relatório de 90 dias reúne o que foi medido, e com ele se decide o que fazer a partir daí — continuar, ajustar ou encerrar.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="chapter" id="cap4">
+    <div class="ch-head">
+      <span class="ch-num">4</span>
+      <div>
+        <h2>O papel do parceiro</h2>
+        <span class="source-tag">Fonte: proposta, seção 1</span>
+      </div>
+    </div>
+    <p class="ch-intro">O piloto é feito com um parceiro institucional. De um lado, o que ele entra; do outro, o que ele ganha.</p>
+    <div class="toggle" role="group" aria-label="Nível de explicação do capítulo 4">
+      <button type="button" data-mode="simples" aria-pressed="true">Explicação simples</button>
+      <button type="button" data-mode="detalhada" aria-pressed="false">Detalhada</button>
+    </div>
+    <div class="mode" data-panel="simples">
+      <div class="cols">
+        <div class="col-box">
+          <h3><span class="ic">→</span> O parceiro entra com</h3>
+          <ul>
+            <li>Indicação de produtores</li>
+            <li>Local para as atividades</li>
+            <li>Divulgação do piloto</li>
+            <li>Conforme o caso: patrocínio, equipamento, internet ou mídia</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <h3><span class="ic">←</span> O parceiro ganha</h3>
+          <ul>
+            <li>Marca presente no projeto</li>
+            <li>Conteúdo, sempre com autorização</li>
+            <li>Relatório de impacto</li>
+            <li>Relacionamento com o produtor</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mode" data-panel="detalhada" hidden>
+      <p><strong>O que o parceiro entra.</strong> A base da parceria é o acesso e a credibilidade: indicar os produtores que participam do piloto, ceder o local para as atividades e ajudar na divulgação. Além disso, conforme o caso de cada parceiro, a entrada pode incluir patrocínio, equipamento, internet ou mídia — é um item a combinar, não uma exigência igual para todos.</p>
+      <p><strong>O que o parceiro ganha.</strong> Em troca, a marca do parceiro aparece no projeto, ele recebe conteúdo do piloto para divulgar — sempre com autorização de quem aparece —, um relatório de impacto com o que foi medido nos 90 dias e um relacionamento mais próximo com o produtor rural atendido.</p>
+      <div class="callout"><strong>Ponto de atenção:</strong> conteúdo só com autorização. Nada de imagem ou história de produtor é divulgado sem a permissão dele.</div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="chapter" id="cap5">
+    <div class="ch-head">
+      <span class="ch-num">5</span>
+      <div>
+        <h2>Métricas e a regra de ouro</h2>
+        <span class="source-tag">Fonte: proposta, seção 1</span>
+      </div>
+    </div>
+    <p class="ch-intro">Como saber se o piloto funcionou — e o que nunca prometer antes da hora.</p>
+    <div class="toggle" role="group" aria-label="Nível de explicação do capítulo 5">
+      <button type="button" data-mode="simples" aria-pressed="true">Explicação simples</button>
+      <button type="button" data-mode="detalhada" aria-pressed="false">Detalhada</button>
+    </div>
+    <div class="mode" data-panel="simples">
+      <div class="cols">
+        <div class="col-box">
+          <h3><span class="ic">◐</span> Antes</h3>
+          <ul><li>Registrar como a propriedade está no início do piloto.</li></ul>
+        </div>
+        <div class="col-box">
+          <h3><span class="ic">◑</span> Depois</h3>
+          <ul><li>Comparar com a situação ao fim dos 90 dias, no relatório.</li></ul>
+        </div>
+      </div>
+      <div class="callout"><strong>Regra de ouro:</strong> não prometer redução de furto nem economia antes de medir. Primeiro mede, depois afirma.</div>
+    </div>
+    <div class="mode" data-panel="detalhada" hidden>
+      <p><strong>Métricas antes e depois.</strong> A avaliação do piloto é comparativa: registra-se a situação da propriedade no começo e compara-se com a situação ao final dos 90 dias. É essa comparação que alimenta o relatório de impacto entregue ao parceiro.</p>
+      <p><strong>Sem promessa antecipada.</strong> A proposta é explícita: não se promete redução de furto nem economia antes de medir. Prometer resultado que ainda não foi medido colocaria em risco a credibilidade do piloto justamente diante do parceiro que se quer conquistar.</p>
+      <p>Por isso o relatório de 90 dias é apresentado como o que ele é: o retrato do que foi medido no período — e a base honesta para a decisão sobre os próximos passos.</p>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="chapter" id="cap6">
+    <div class="ch-head">
+      <span class="ch-num">6</span>
+      <div>
+        <h2>Quem abordar, em ordem</h2>
+        <span class="source-tag">Fonte: proposta, seção 3</span>
+      </div>
+    </div>
+    <p class="ch-intro">A proposta já traz a fila de parceiros em ordem de prioridade.</p>
+    <div class="toggle" role="group" aria-label="Nível de explicação do capítulo 6">
+      <button type="button" data-mode="simples" aria-pressed="true">Explicação simples</button>
+      <button type="button" data-mode="detalhada" aria-pressed="false">Detalhada</button>
+    </div>
+    <div class="mode" data-panel="simples">
+      <ol class="targets">
+        <li><span class="rank">1</span><span class="name">Sebrae MG</span><span class="first">Primeiro</span></li>
+        <li><span class="rank">2</span><span class="name">Cooperativa</span></li>
+        <li><span class="rank">3</span><span class="name">Sindicato rural</span></li>
+        <li><span class="rank">4</span><span class="name">Sicredi / Sicoob</span></li>
+        <li><span class="rank">5</span><span class="name">Prefeitura</span></li>
+        <li><span class="rank">6</span><span class="name">Revenda agro</span></li>
+      </ol>
+    </div>
+    <div class="mode" data-panel="detalhada" hidden>
+      <p>A lista não é um conjunto de opções soltas: ela é uma <strong>sequência de prioridade</strong>. A abordagem começa pelo <strong>Sebrae MG</strong> e, na ordem, segue para <strong>cooperativa</strong>, <strong>sindicato rural</strong>, <strong>Sicredi/Sicoob</strong>, <strong>prefeitura</strong> e, por último, <strong>revenda agro</strong>.</p>
+      <p>Respeitar a ordem significa concentrar o esforço onde a proposta enxerga o melhor começo, em vez de dispersar a abordagem por todos os alvos ao mesmo tempo.</p>
+      <div class="callout"><strong>Antes de abordar qualquer um:</strong> as decisões da seção 4 (última parte deste documento) precisam estar fechadas.</div>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section class="chapter" id="quiz">
+    <div class="quiz-head">
+      <div>
+        <h2>Teste o que aprendeu</h2>
+        <span class="source-tag">5 perguntas · correção imediata</span>
+      </div>
+      <span class="score-pill" id="scorePill">Acertos: 0 de 5</span>
+    </div>
+    <p class="ch-intro">Toque numa resposta. Se errar, a explicação mostra onde estava o engano.</p>
+    <div id="quizBox"></div>
+    <div class="quiz-result" id="quizResult">
+      <p class="big" id="resultTitle"></p>
+      <p id="resultText"></p>
+      <button type="button" class="btn-retry" id="retryBtn">Refazer o teste</button>
+    </div>
+  </section>
+
+  <!-- Resumo -->
+  <section class="summary" id="resumo">
+    <h2>Resumo de uma página</h2>
+    <p class="sub">O piloto inteiro em seis linhas — para reler antes de uma conversa.</p>
+    <ol>
+      <li><span><strong>Problema:</strong> ponto vulnerável sem monitoramento, câmera que grava mas não avisa e gestão no caderno.</span></li>
+      <li><span><strong>Solução:</strong> diagnóstico com nota de risco, monitoramento onde há energia e internet, alerta no celular, gestão simples, treinamento da família e relatório de 90 dias.</span></li>
+      <li><span><strong>Fases:</strong> dias 1–15 diagnóstico, 16–45 implantação, 46–80 operação assistida, 81–90 relatório e decisão.</span></li>
+      <li><span><strong>Parceiro:</strong> entra com indicação de produtores, local e divulgação (e, conforme o caso, patrocínio, equipamento, internet ou mídia); ganha marca no projeto, conteúdo com autorização, relatório de impacto e relacionamento com o produtor.</span></li>
+      <li><span><strong>Métricas:</strong> comparar antes e depois — sem prometer redução de furto ou economia antes de medir.</span></li>
+      <li><span><strong>Alvos, em ordem:</strong> Sebrae MG, cooperativa, sindicato rural, Sicredi/Sicoob, prefeitura e revenda agro.</span></li>
+    </ol>
+  </section>
+
+  <!-- Decisões -->
+  <section class="chapter" id="decisoes">
+    <div class="ch-head">
+      <span class="ch-num">!</span>
+      <div>
+        <h2>O que falta decidir</h2>
+        <span class="source-tag">Fonte: proposta, seção 4</span>
+      </div>
+    </div>
+    <p class="ch-intro">Seis pontos que a própria proposta deixa em aberto. Sem fechar esses itens, a abordagem ao parceiro fica incompleta.</p>
+    <ul class="decisions">
+      <li><span class="box" aria-hidden="true"></span><span><strong>CNPJ</strong><span>Definir a situação formal da empresa para a parceria.</span></span></li>
+      <li><span class="box" aria-hidden="true"></span><span><strong>Número de propriedades</strong><span>Quantas propriedades entram no piloto.</span></span></li>
+      <li><span class="box" aria-hidden="true"></span><span><strong>Custo e quem fornece o equipamento</strong><span>Quanto custa e de quem é a responsabilidade pelo equipamento.</span></span></li>
+      <li><span class="box" aria-hidden="true"></span><span><strong>Contato comercial</strong><span>Quem é o contato oficial para o parceiro falar.</span></span></li>
+      <li><span class="box" aria-hidden="true"></span><span><strong>Site no ar</strong><span>Colocar o site da Valentina no ar para dar suporte à proposta.</span></span></li>
+      <li><span class="box" aria-hidden="true"></span><span><strong>Autorização dos produtores</strong><span>Garantir a permissão dos produtores participantes, inclusive para conteúdo.</span></span></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="rule"></div>
+  <p><strong>Amostra de documento-estudo</strong> feita a partir da proposta interna do piloto Valentina de 90 dias, de 26/12/2026.</p>
+  <p style="margin-top:6px">É material interno de estudo: <strong>nada foi enviado a parceiro nenhum.</strong></p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Progresso de leitura */
+  var fill = document.getElementById("progressFill");
+  var pct = document.getElementById("progressPct");
+  function updateProgress(){
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 100;
+    fill.style.width = p + "%";
+    pct.textContent = Math.round(p) + "%";
+  }
+  window.addEventListener("scroll", updateProgress, {passive:true});
+  window.addEventListener("resize", updateProgress);
+  updateProgress();
+
+  /* Marca capítulos lidos no índice */
+  var tocLinks = {};
+  document.querySelectorAll("[data-toc]").forEach(function(a){ tocLinks[a.getAttribute("data-toc")] = a; });
+  if ("IntersectionObserver" in window){
+    var seen = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting && tocLinks[e.target.id]){
+          tocLinks[e.target.id].classList.add("read");
+        }
+      });
+    }, {threshold: 0.35});
+    ["cap1","cap2","cap3","cap4","cap5","cap6","quiz","decisoes"].forEach(function(id){
+      var el = document.getElementById(id);
+      if (el) seen.observe(el);
+    });
+  }
+
+  /* Alternância simples / detalhada */
+  document.querySelectorAll(".chapter").forEach(function(ch){
+    var buttons = ch.querySelectorAll(".toggle button");
+    var panels = ch.querySelectorAll(".mode");
+    buttons.forEach(function(btn){
+      btn.addEventListener("click", function(){
+        buttons.forEach(function(b){ b.setAttribute("aria-pressed", b === btn ? "true" : "false"); });
+        panels.forEach(function(p){ p.hidden = p.getAttribute("data-panel") !== btn.getAttribute("data-mode"); });
+      });
+    });
+  });
+
+  /* Quiz */
+  var QUESTIONS = [
+    {
+      q: "Nos dias 46 a 80 do piloto, o que acontece?",
+      options: [
+        "O diagnóstico, com a nota de risco da propriedade",
+        "A operação assistida: o sistema roda na rotina, com acompanhamento",
+        "A implantação do monitoramento",
+        "O relatório final e a decisão"
+      ],
+      answer: 1,
+      ok: "Isso mesmo. Dias 46–80 são a operação assistida, a fase mais longa do piloto.",
+      bad: "Não é essa. A ordem é: dias 1–15 diagnóstico, 16–45 implantação, 46–80 operação assistida e 81–90 relatório e decisão."
+    },
+    {
+      q: "Como o piloto avalia se funcionou?",
+      options: [
+        "Pela impressão do produtor ao final",
+        "Comparando a situação de antes com a de depois, no relatório de 90 dias",
+        "Pelo número de câmeras instaladas",
+        "Pela divulgação feita pelo parceiro"
+      ],
+      answer: 1,
+      ok: "Correto. A avaliação é antes/depois: registra-se o início e compara-se com o fim dos 90 dias.",
+      bad: "Não é por aí. A proposta prevê métricas de antes e depois, comparadas no relatório de 90 dias — não impressão, nem quantidade de equipamento."
+    },
+    {
+      q: "Com o que o parceiro entra na base da parceria?",
+      options: [
+        "Apenas com dinheiro de patrocínio",
+        "Com os produtores já contratados e o equipamento comprado",
+        "Com indicação de produtores, local e divulgação — patrocínio, equipamento, internet ou mídia entram conforme o caso",
+        "Com nada: ele só recebe o relatório"
+      ],
+      answer: 2,
+      ok: "Exato. A base é indicação de produtores, local e divulgação; os demais itens são combinados caso a caso.",
+      bad: "Cuidado com essa. A base da entrada do parceiro é indicação de produtores, local e divulgação. Patrocínio, equipamento, internet ou mídia entram conforme o caso — não são exigência fixa."
+    },
+    {
+      q: "Qual é o primeiro alvo da lista de parceiros?",
+      options: [
+        "A prefeitura",
+        "A revenda agro",
+        "O sindicato rural",
+        "O Sebrae MG"
+      ],
+      answer: 3,
+      ok: "Isso. A fila começa pelo Sebrae MG, depois cooperativa, sindicato rural, Sicredi/Sicoob, prefeitura e revenda agro.",
+      bad: "Não. A ordem da seção 3 começa pelo Sebrae MG; em seguida vêm cooperativa, sindicato rural, Sicredi/Sicoob, prefeitura e revenda agro."
+    },
+    {
+      q: "Qual é a regra sobre prometer resultado ao parceiro?",
+      options: [
+        "Prometer redução de furto para fechar a parceria mais rápido",
+        "Não prometer redução de furto nem economia antes de medir",
+        "Prometer economia, mas não redução de furto",
+        "Prometer os dois, desde que o relatório confirme depois"
+      ],
+      answer: 1,
+      ok: "Perfeito. Primeiro mede, depois afirma: nada de prometer redução de furto ou economia antes da medição.",
+      bad: "Essa é justamente a armadilha. A regra da proposta: não prometer redução de furto nem economia antes de medir. O relatório de 90 dias mostra o que foi medido, sem promessa antecipada."
+    }
+  ];
+
+  var box = document.getElementById("quizBox");
+  var pill = document.getElementById("scorePill");
+  var result = document.getElementById("quizResult");
+  var letters = ["A","B","C","D"];
+  var answered = 0, score = 0;
+
+  function renderQuiz(){
+    answered = 0; score = 0;
+    pill.textContent = "Acertos: 0 de " + QUESTIONS.length;
+    result.classList.remove("show");
+    box.innerHTML = "";
+    QUESTIONS.forEach(function(item, qi){
+      var wrap = document.createElement("div");
+      wrap.className = "question";
+      var label = document.createElement("span");
+      label.className = "q-label";
+      label.textContent = "Pergunta " + (qi + 1) + " de " + QUESTIONS.length;
+      var title = document.createElement("h3");
+      title.textContent = item.q;
+      var opts = document.createElement("div");
+      opts.className = "options";
+      var feedback = document.createElement("div");
+      feedback.className = "feedback";
+      feedback.setAttribute("role", "status");
+
+      item.options.forEach(function(text, oi){
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option";
+        var letter = document.createElement("span");
+        letter.className = "letter";
+        letter.textContent = letters[oi];
+        var span = document.createElement("span");
+        span.textContent = text;
+        btn.appendChild(letter);
+        btn.appendChild(span);
+        btn.addEventListener("click", function(){
+          var all = opts.querySelectorAll(".option");
+          all.forEach(function(b){ b.disabled = true; });
+          var right = oi === item.answer;
+          all[item.answer].classList.add("correct");
+          if (!right) btn.classList.add("wrong");
+          feedback.className = "feedback show " + (right ? "ok" : "bad");
+          feedback.innerHTML = "";
+          var strong = document.createElement("strong");
+          strong.textContent = right ? "✓ Resposta certa" : "✕ Não foi dessa vez";
+          var p = document.createElement("p");
+          p.textContent = right ? item.ok : item.bad;
+          feedback.appendChild(strong);
+          feedback.appendChild(p);
+          answered++;
+          if (right) score++;
+          pill.textContent = "Acertos: " + score + " de " + QUESTIONS.length;
+          if (answered === QUESTIONS.length) showResult();
+        });
+        opts.appendChild(btn);
+      });
+
+      wrap.appendChild(label);
+      wrap.appendChild(title);
+      wrap.appendChild(opts);
+      wrap.appendChild(feedback);
+      box.appendChild(wrap);
+    });
+  }
+
+  function showResult(){
+    var title = document.getElementById("resultTitle");
+    var text = document.getElementById("resultText");
+    title.textContent = "Você acertou " + score + " de " + QUESTIONS.length;
+    if (score === QUESTIONS.length){
+      text.textContent = "Domínio completo do piloto: fases, métricas, papel do parceiro, ordem dos alvos e a regra de não prometer resultado. Pronto para a conversa — depois de fechar as decisões pendentes.";
+    } else if (score >= 3){
+      text.textContent = "Bom caminho. Releia os capítulos das perguntas que errou — a explicação de cada erro aponta onde voltar — e tente de novo.";
+    } else {
+      text.textContent = "Vale reler os capítulos com calma, alternando para a explicação detalhada, e refazer o teste. O resumo de uma página ajuda a fixar.";
+    }
+    result.classList.add("show");
+  }
+
+  document.getElementById("retryBtn").addEventListener("click", function(){
+    renderQuiz();
+    document.getElementById("quiz").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+
+  renderQuiz();
+})();
+</script>
+</body>
+</html>
